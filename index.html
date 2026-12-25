@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://open.er-api.com; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="format-detection" content="telephone=no">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#eef0f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1330" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kip Euro">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Kip ⇄ Euro</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header>
+  <h1>Kip ⇄ Euro</h1>
+  <button id="clear" class="quiet" type="button">Effacer</button>
+  <button id="open-settings" class="quiet icon" type="button" aria-label="Réglages">
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg>
+  </button>
+</header>
+
+<main>
+  <section class="pair" aria-label="Conversion">
+    <label class="row">
+      <span class="cur"><b>EUR</b><small>euro</small></span>
+      <input id="eur" type="text" inputmode="decimal" placeholder="0" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Montant en euros">
+    </label>
+    <div class="weave" aria-hidden="true"></div>
+    <label class="row">
+      <span class="cur"><b>LAK</b><small>kip</small></span>
+      <input id="lak" type="text" inputmode="decimal" placeholder="0" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Montant en kips">
+    </label>
+  </section>
+
+  <div class="shortcuts" role="group" aria-label="Montants rapides en kips">
+    <button type="button" data-lak="10000">10&#8239;000</button>
+    <button type="button" data-lak="50000">50&#8239;000</button>
+    <button type="button" data-lak="100000">100&#8239;000</button>
+    <button type="button" data-lak="500000">500&#8239;000</button>
+  </div>
+
+  <section class="rate" aria-label="Taux utilisé">
+    <div class="rate-text" aria-live="polite">
+      <span id="badge" class="badge"></span>
+      <p id="rate"></p>
+      <p id="date"></p>
+    </div>
+    <button id="refresh" class="quiet icon" type="button" aria-label="Actualiser le taux">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.4-5.7M20 3.5V8h-4.5"/></svg>
+    </button>
+    <p id="note" hidden></p>
+    <button id="back-auto" class="main" type="button" hidden>Revenir au taux automatique</button>
+  </section>
+
+  <div id="update" class="update" hidden>
+    <span>Nouvelle version prête.</span>
+    <button id="update-now" class="main" type="button">Mettre à jour</button>
+  </div>
+</main>
+
+<footer><a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Rates By Exchange Rate API</a></footer>
+
+<dialog id="settings" aria-labelledby="settings-title">
+  <div class="sheet">
+    <div class="sheet-head">
+      <h2 id="settings-title">Réglages</h2>
+      <button id="close-settings" class="quiet" type="button">Fermer</button>
+    </div>
+    <form id="manual-form" novalidate>
+      <h3>Taux manuel</h3>
+      <p>Il remplace le taux automatique jusqu’à ce que tu le désactives.</p>
+      <label class="manual">
+        <span>1 EUR =</span>
+        <input id="manual-rate" type="text" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Nombre de kips pour 1 euro">
+        <span>LAK</span>
+      </label>
+      <p id="manual-error" class="error" role="alert" hidden>Indique un nombre entre 1&#8239;000 et 1&#8239;000&#8239;000 kips.</p>
+      <button class="main" type="submit">Utiliser ce taux</button>
+      <button id="settings-auto" class="plain" type="button" hidden>Revenir au taux automatique</button>
+    </form>
+    <p id="auto-info" class="small"></p>
+    <p id="version" class="small">Mode hors connexion en préparation…</p>
+  </div>
+</dialog>
+<noscript>Cette app a besoin de JavaScript.</noscript>
+</body>
+</html>
